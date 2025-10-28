@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="mod/radiopaedia/db" VERSION="20241027" COMMENT="XMLDB file for Moodle mod_radiopaedia"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="radiopaedia" COMMENT="Radiopaedia case instances">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="course" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Course radiopaedia activity belongs to"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Name of radiopaedia instance"/>
+        <FIELD NAME="intro" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="General introduction"/>
+        <FIELD NAME="introformat" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Format of intro field"/>
+        <FIELD NAME="caseurl" TYPE="char" LENGTH="500" NOTNULL="true" SEQUENCE="false" COMMENT="Radiopaedia case URL"/>
+        <FIELD NAME="caseid" TYPE="char" LENGTH="50" NOTNULL="false" SEQUENCE="false" COMMENT="Radiopaedia case ID extracted from URL"/>
+        <FIELD NAME="playlistid" TYPE="char" LENGTH="50" NOTNULL="false" SEQUENCE="false" COMMENT="Radiopaedia playlist ID if applicable"/>
+        <FIELD NAME="entryid" TYPE="char" LENGTH="50" NOTNULL="false" SEQUENCE="false" COMMENT="Radiopaedia entry ID if applicable"/>
+        <FIELD NAME="studyid" TYPE="char" LENGTH="50" NOTNULL="false" SEQUENCE="false" COMMENT="Radiopaedia study ID if applicable"/>
+        <FIELD NAME="width" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="100" SEQUENCE="false" COMMENT="Width percentage"/>
+        <FIELD NAME="height" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="600" SEQUENCE="false" COMMENT="Height in pixels"/>
+        <FIELD NAME="fullscreen" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Use fullscreen viewer"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="course" TYPE="foreign" FIELDS="course" REFTABLE="course" REFFIELDS="id"/>
+      </KEYS>
+    </TABLE>
+  </TABLES>
+</XMLDB>

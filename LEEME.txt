@@ -1,0 +1,380 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║     🎓 PLUGIN MOODLE - CASOS CLÍNICOS RADIOPAEDIA 📚                     ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+✅ Plugin creado exitosamente para Moodle
+✅ Permite incrustar casos clínicos de Radiopaedia.org directamente en cursos
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 UBICACIÓN
+
+/home/arkantu/docker/moodle-radiopaedia/
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 INSTALACIÓN RÁPIDA (3 pasos)
+
+1️⃣  Empaquetar el plugin:
+    
+    cd /home/arkantu/docker/moodle-radiopaedia
+    ./package.sh
+
+2️⃣  Subir a Moodle:
+    
+    • Accede a tu Moodle como administrador
+    • Ve a: Administración del sitio > Plugins > Instalar plugins
+    • Sube el archivo ZIP generado
+    • Sigue las instrucciones
+
+3️⃣  ¡Usar!
+    
+    • En cualquier curso, añade "Caso Clínico Radiopaedia"
+    • Pega la URL de un caso de Radiopaedia
+    • Guarda y listo
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📦 ESTRUCTURA DEL PLUGIN
+
+radiopaedia/
+├── version.php              # Versión del plugin
+├── lib.php                  # Funciones principales
+├── mod_form.php             # Formulario de configuración  
+├── view.php                 # Visualización del caso
+├── README.md                # Documentación completa
+├── INSTALL.md               # Guía de instalación
+├── package.sh               # Script para empaquetar
+├── db/
+│   ├── access.php          # Permisos y capacidades
+│   └── install.xml         # Esquema de base de datos
+├── lang/en/
+│   └── radiopaedia.php     # Strings en inglés/español
+├── classes/
+│   ├── event/
+│   │   └── course_module_viewed.php  # Eventos
+│   └── privacy/
+│       └── provider.php              # GDPR
+└── pix/
+    └── icon.svg            # Ícono del módulo
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ CARACTERÍSTICAS
+
+✅ Integración directa con Radiopaedia.org
+✅ Visualizador interactivo de imágenes médicas
+✅ Soporte para CT, MRI, X-Ray y más
+✅ Configuración flexible (ancho/alto)
+✅ Responsive (móvil, tablet, desktop)
+✅ Seguimiento de actividad
+✅ Compatible GDPR
+✅ Fácil de usar para profesores
+✅ Compatible con Moodle 4.0+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📖 USO BÁSICO
+
+PARA PROFESORES:
+
+1. Añadir actividad en curso
+2. Seleccionar "Caso Clínico Radiopaedia"
+3. Configurar:
+   
+   Nombre: Hemorragia Subaracnoidea - Caso 1
+   URL: https://radiopaedia.org/play/85715/entry/1670595/case/48328/studies/53224?new_full_screen_viewer=true
+   Ancho: 100%
+   Alto: 700px
+   Pantalla completa: ✓
+
+4. Guardar
+
+PARA ESTUDIANTES:
+
+1. Click en la actividad
+2. Ver e interactuar con el caso
+3. Analizar imágenes médicas
+4. Completar la actividad
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔗 URLs VÁLIDAS DE EJEMPLO
+
+✓ https://radiopaedia.org/cases/48328
+✓ https://radiopaedia.org/play/85715/entry/1670595/case/48328
+✓ https://radiopaedia.org/play/85715/entry/1670595/case/48328/studies/53224
+✓ https://radiopaedia.org/play/85715/entry/1670595/case/48328/studies/53224?new_full_screen_viewer=true
+
+El plugin extrae automáticamente:
+• Case ID
+• Playlist ID
+• Entry ID
+• Study ID
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🛠️  INSTALACIÓN DETALLADA
+
+OPCIÓN 1: Desde interfaz de Moodle (Recomendado)
+
+cd /home/arkantu/docker/moodle-radiopaedia
+./package.sh
+
+# Esto crea: mod_radiopaedia_v2024102700_YYYYMMDD.zip
+
+Luego en Moodle:
+→ Administración del sitio
+→ Plugins
+→ Instalar plugins
+→ Subir ZIP
+→ Instalar
+
+OPCIÓN 2: Copia manual
+
+# Si Moodle está en el mismo servidor
+cp -r /home/arkantu/docker/moodle-radiopaedia /path/to/moodle/mod/radiopaedia
+
+# Si Moodle está en otro servidor
+scp -r /home/arkantu/docker/moodle-radiopaedia user@server:/path/to/moodle/mod/radiopaedia
+
+# Ajustar permisos
+chmod -R 755 /path/to/moodle/mod/radiopaedia
+chown -R www-data:www-data /path/to/moodle/mod/radiopaedia
+
+# Acceder a Moodle como admin para completar instalación
+
+OPCIÓN 3: Docker Moodle
+
+docker cp /home/arkantu/docker/moodle-radiopaedia contenedor:/var/www/html/mod/radiopaedia
+docker exec contenedor chown -R www-data:www-data /var/www/html/mod/radiopaedia
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 CASOS DE USO
+
+1. RADIOLOGÍA
+   • Casos clínicos semanales
+   • Atlas de imágenes médicas
+   • Ejercicios de diagnóstico
+
+2. NEUROPEDIATRÍA
+   • Malformaciones congénitas
+   • Patología neurológica
+   • Casos de emergencia
+
+3. EDUCACIÓN MÉDICA
+   • Cursos de pregrado
+   • Formación de residentes
+   • Educación continua
+
+4. EVALUACIÓN
+   • Exámenes prácticos
+   • Casos de discusión
+   • Proyectos de grupo
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 REQUISITOS
+
+• Moodle 4.0 o superior
+• PHP 7.4 o superior
+• Conexión a internet (para cargar casos de Radiopaedia)
+• Navegador moderno (Chrome, Firefox, Safari, Edge)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔐 PERMISOS
+
+El plugin crea dos capacidades:
+
+• mod/radiopaedia:addinstance
+  → Permite añadir casos al curso
+  → Por defecto: Teachers, Managers
+
+• mod/radiopaedia:view
+  → Permite ver casos
+  → Por defecto: Everyone (students, teachers, guests)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 BASE DE DATOS
+
+Tabla: mdl_radiopaedia
+
+Campos:
+• id              - ID único
+• course          - ID del curso
+• name            - Nombre del caso
+• intro           - Descripción
+• introformat     - Formato de descripción
+• caseurl         - URL completa de Radiopaedia
+• caseid          - ID del caso extraído
+• playlistid      - ID de playlist (si aplica)
+• entryid         - ID de entrada (si aplica)
+• studyid         - ID de estudio (si aplica)
+• width           - Ancho en porcentaje
+• height          - Alto en píxeles
+• fullscreen      - Usar visualizador de pantalla completa
+• timecreated     - Fecha de creación
+• timemodified    - Fecha de modificación
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🌍 IDIOMAS
+
+Actualmente en: Español/Inglés (lang/en/radiopaedia.php)
+
+Para añadir más idiomas:
+1. Copiar lang/en/radiopaedia.php a lang/[codigo]/radiopaedia.php
+2. Traducir los strings
+3. El idioma se detecta automáticamente según configuración de Moodle
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 PERSONALIZACIÓN
+
+Puedes personalizar:
+
+1. ESTILOS CSS
+   Editar view.php, sección <style>
+
+2. TAMAÑO PREDETERMINADO
+   Editar mod_form.php, líneas setDefault()
+
+3. VALIDACIONES
+   Editar mod_form.php, método validation()
+
+4. STRINGS
+   Editar lang/en/radiopaedia.php
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTACIÓN
+
+README.md       → Guía completa del plugin
+INSTALL.md      → Instrucciones de instalación detalladas
+Este archivo    → Referencia rápida
+Code comments   → Documentación inline en código PHP
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🐛 SOLUCIÓN DE PROBLEMAS
+
+Plugin no aparece:
+→ Verificar que los archivos estén en mod/radiopaedia/
+→ Limpiar cache: php admin/cli/purge_caches.php
+→ Verificar permisos de archivos
+
+No se puede añadir al curso:
+→ Verificar capacidad mod/radiopaedia:addinstance
+→ Verificar rol de usuario (debe ser teacher o manager)
+
+Iframe no carga:
+→ Verificar URL de Radiopaedia
+→ Comprobar conexión a internet
+→ Revisar configuración CSP del servidor
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚡ COMANDOS ÚTILES
+
+# Empaquetar plugin
+cd /home/arkantu/docker/moodle-radiopaedia
+./package.sh
+
+# Ver estructura
+tree -L 2
+
+# Contar líneas de código
+find . -name "*.php" -exec wc -l {} + | tail -1
+
+# Validar PHP
+find . -name "*.php" -exec php -l {} \;
+
+# Validar XML
+xmllint db/install.xml
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎓 VENTAJAS EDUCATIVAS
+
+✓ PARA ESTUDIANTES:
+  • Acceso directo a casos reales
+  • Imágenes de alta calidad
+  • Interfaz interactiva
+  • Aprendizaje visual
+
+✓ PARA PROFESORES:
+  • Fácil integración en cursos
+  • No requiere hosting propio
+  • Contenido siempre actualizado
+  • Seguimiento de actividad
+
+✓ PARA INSTITUCIONES:
+  • Sin costos adicionales
+  • Cumple GDPR
+  • Escalable
+  • Mantenimiento mínimo
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚖️  CONSIDERACIONES LEGALES
+
+• Este plugin es una herramienta de integración educativa
+• Todo el contenido pertenece a Radiopaedia.org
+• Respeta los términos de servicio de Radiopaedia
+• Uso solo educativo
+• Cita siempre la fuente original
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 SOPORTE Y RECURSOS
+
+Documentación:  README.md, INSTALL.md
+Issues:         GitHub (si aplica)
+Moodle Forums:  https://moodle.org/mod/forum/
+Radiopaedia:    https://radiopaedia.org/
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ CHECKLIST DE VERIFICACIÓN
+
+Pre-instalación:
+□ Moodle 4.0+ instalado
+□ Acceso como administrador
+□ Conexión a internet
+
+Instalación:
+□ Plugin empaquetado con ./package.sh
+□ ZIP subido a Moodle
+□ Instalación completada sin errores
+□ Plugin aparece en lista de plugins
+
+Post-instalación:
+□ Se puede añadir al curso
+□ URL de Radiopaedia se acepta
+□ Iframe se visualiza correctamente
+□ Funciona en móvil/tablet
+□ Estudiantes pueden ver el caso
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 ¡PLUGIN LISTO PARA USAR!
+
+Siguiente paso:
+1. cd /home/arkantu/docker/moodle-radiopaedia
+2. ./package.sh
+3. Subir ZIP a tu Moodle
+4. ¡Disfrutar enseñando con casos reales!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Versión: 1.0
+Fecha: 2024-10-27
+Propósito: Educación médica
+Licencia: GNU GPL v3+
+
+═══════════════════════════════════════════════════════════════════════════════
