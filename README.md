@@ -22,7 +22,7 @@ Este proyecto te permite:
 1. **Clona el repositorio** (o descarga los archivos)
 
 ```bash
-git clone https://github.com/xukrutdonut/radiopaedia.git
+git clone https://github.com/NeuropediaLAB/radiopaedia.git
 cd radiopaedia
 ```
 
@@ -183,3 +183,16 @@ Si tienes problemas o preguntas:
 ---
 
 **Nota:** Este es un proyecto educativo. Por favor usa esta herramienta de manera responsable y ética.
+
+## Plugin de Moodle (`moodle-plugin/`)
+
+Fusionado el 2026-12-23 desde `NeuropediaLAB/moodle-radiopaedia` (hoy archivado), con historial
+completo vía `git subtree`. Plugin para Moodle que permite incrustar casos clínicos interactivos de Radiopaedia.org directamente en tus cursos..
+
+Instalación: ver `moodle-plugin/INSTALL.md` (el zip empaquetado ya está en `moodle-plugin/radiopaedia-plugin.zip`).
+
+## Datos (`radiopaedia-data`)
+
+Montaje en el homelab (.105): `/mnt/gv1/swarm-storage/neuroimagelab/radiopaedia-data` — **vacío** a
+2026-12-23 (0 ficheros; también `incoming/radiopaedia`). Este repo es ahora el hogar único del
+scraper + el plugin; los casos que genere el scraper pueden volcarse a ese montaje gv1.
